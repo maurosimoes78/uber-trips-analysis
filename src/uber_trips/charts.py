@@ -255,10 +255,11 @@ class BoroughMatrix(ChartRenderer):
         grid = np.zeros((len(names), len(names)))
         for row in table.drop_nulls([s.PU_BOROUGH, s.DO_BOROUGH]).iter_rows(named=True):
             grid[index[row[s.PU_BOROUGH]], index[row[s.DO_BOROUGH]]] += row["share"] * 100
-        image = ax.imshow(grid, cmap=SEQUENTIAL, norm=LogNorm(vmin=0.01, vmax=grid.max()))
+        peak = float(max(grid.ravel().tolist(), default=0.0))
+        image = ax.imshow(grid, cmap=SEQUENTIAL, norm=LogNorm(vmin=0.01, vmax=peak))
         for (i, j), value in np.ndenumerate(grid):
             if value >= 0.05:
-                ink = SURFACE if value > grid.max() / 8 else INK
+                ink = SURFACE if value > peak / 8 else INK
                 ax.text(j, i, f"{value:.1f}", ha="center", va="center", fontsize=8, color=ink)
         labels = [self._LABELS.get(str(n), str(n)) for n in names]
         ax.set_xticks(range(len(names)), labels, rotation=30, ha="right")
