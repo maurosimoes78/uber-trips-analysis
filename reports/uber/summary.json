@@ -1,0 +1,218 @@
+{
+  "source": "Uber (NYC)",
+  "period": "2026-10",
+  "rows_in": 16273187,
+  "rows_out": 16263885,
+  "cleaning": [
+    {
+      "step": "derive",
+      "rule": "add duration, wait time, hour, weekday and date",
+      "removed": 0
+    },
+    {
+      "step": "within_period",
+      "rule": "pickup in [2026-10-01, 2026-11-01)",
+      "removed": 0
+    },
+    {
+      "step": "duration",
+      "rule": "1 < duration_min <= 240 min",
+      "removed": 1466
+    },
+    {
+      "step": "distance",
+      "rule": "0 < distance_mi <= 100 mi",
+      "removed": 3567
+    },
+    {
+      "step": "fare",
+      "rule": "0 < fare <= 500 USD",
+      "removed": 4266
+    },
+    {
+      "step": "plausible_speed",
+      "rule": "average speed <= 80 mph",
+      "removed": 3
+    }
+  ],
+  "results": {
+    "trips_by_hour": {
+      "available": true,
+      "headline": {
+        "peak_hour": 18,
+        "peak_trips_per_day": 30992.6,
+        "quietest_hour": 3,
+        "quietest_trips_per_day": 7472.0
+      },
+      "note": ""
+    },
+    "weekday_hour": {
+      "available": true,
+      "headline": {
+        "busiest_slot": "Sat 23:00",
+        "busiest_slot_avg_trips": 37550.4,
+        "busiest_weekday": "Sat",
+        "quietest_weekday": "Mon"
+      },
+      "note": ""
+    },
+    "daily_trips": {
+      "available": true,
+      "headline": {
+        "mean_daily_trips": 524641.5,
+        "busiest_day": "2026-10-31",
+        "busiest_day_trips": 715511,
+        "quietest_day": "2026-10-05",
+        "quietest_day_trips": 417170
+      },
+      "note": ""
+    },
+    "passengers": {
+      "available": false,
+      "headline": {},
+      "note": "Uber (NYC) does not record: passengers."
+    },
+    "fare_summary": {
+      "available": true,
+      "headline": {
+        "trips": 16263885,
+        "fare_mean": 29.433,
+        "fare_median": 20.61,
+        "fare_p10": 8.41,
+        "fare_p90": 60.3,
+        "total_mean": 36.928,
+        "tip_mean": 1.29,
+        "tipped_share": 0.183,
+        "tip_rate": 0.044,
+        "fare_per_mile": 5.936,
+        "fare_per_minute": 1.427,
+        "distance_mean_mi": 4.958,
+        "duration_mean_min": 20.626
+      },
+      "note": "Fare is the base passenger fare, before tolls, taxes, surcharges and tips."
+    },
+    "fare_distribution": {
+      "available": true,
+      "headline": {
+        "modal_bin": "$8-10",
+        "share_above_upper": 0.0176,
+        "upper_usd": 120.0
+      },
+      "note": ""
+    },
+    "fare_by_distance": {
+      "available": true,
+      "headline": {
+        "pearson_r": 0.837,
+        "share_outside_bins": 0.0072
+      },
+      "note": ""
+    },
+    "fare_by_duration": {
+      "available": true,
+      "headline": {
+        "pearson_r": 0.809,
+        "share_outside_bins": 0.0033
+      },
+      "note": ""
+    },
+    "fare_model": {
+      "available": true,
+      "headline": {
+        "base_usd": 1.4,
+        "per_mile_usd": 2.577,
+        "per_minute_usd": 0.74,
+        "r_squared": 0.759
+      },
+      "note": ""
+    },
+    "wait_time": {
+      "available": true,
+      "headline": {
+        "wait_median_min": 4.5,
+        "wait_p90_min": 10.63,
+        "worst_hour": 7,
+        "worst_hour_median_min": 5.8,
+        "excluded_share": 0.0107
+      },
+      "note": "Waits outside 0-60 min (scheduled rides) or missing are excluded."
+    },
+    "borough_flows": {
+      "available": true,
+      "headline": {
+        "intra_borough_share": 0.708,
+        "outside_or_unknown_share": 0.046,
+        "top_flow": "Manhattan -> Manhattan",
+        "top_flow_share": 0.259
+      },
+      "note": ""
+    },
+    "zone_activity": {
+      "available": true,
+      "headline": {
+        "top_pickup_zone": "LaGuardia Airport (Queens)",
+        "top_pickup_trips": 340969,
+        "top_dropoff_zone": "LaGuardia Airport (Queens)",
+        "top_dropoff_trips": 356857,
+        "dropoffs_outside_or_unknown_share": 0.0464
+      },
+      "note": ""
+    },
+    "top_routes": {
+      "available": true,
+      "headline": {
+        "top_route": "East New York -> East New York",
+        "top_route_trips": 60343
+      },
+      "note": ""
+    },
+    "zone_earnings": {
+      "available": true,
+      "headline": {
+        "pay_per_trip_hour": 65.84,
+        "driver_share_of_fare": 0.769,
+        "zones_ranked": 237,
+        "best_zone": "Charleston/Tottenville (Staten Island)",
+        "best_zone_pay_per_hour": 80.9,
+        "worst_zone": "Borough Park (Brooklyn)",
+        "worst_zone_pay_per_hour": 56.8
+      },
+      "note": "Zones with at least 5,000 pickups. Pay per hour counts time with a rider on board only, so it overstates hourly income."
+    },
+    "provider_comparison": {
+      "available": false,
+      "headline": {},
+      "note": "only one company in this source (use --source fhvhv to compare)."
+    },
+    "monthly_trend": {
+      "available": true,
+      "headline": {
+        "months": 12,
+        "peak_month": "2026-10",
+        "peak_demand_index": 1.042,
+        "low_month": "2026-08",
+        "low_demand_index": 0.948,
+        "fare_mean_low_month": "2026-01",
+        "fare_mean_low": 26.2,
+        "fare_mean_high_month": "2026-05",
+        "fare_mean_high": 29.45
+      },
+      "note": ""
+    },
+    "cancellations": {
+      "available": false,
+      "headline": {},
+      "note": "TLC trip files contain completed trips only; cancelled requests never appear. Instead: rider wait time by hour (wait_time) shows when the dispatch system is strained."
+    },
+    "driver_ranking": {
+      "available": false,
+      "headline": {},
+      "note": "Records are de-identified: there is no driver or vehicle identifier. Instead: earnings by pickup zone (zone_earnings) and by company (provider_comparison)."
+    },
+    "rider_ranking": {
+      "available": false,
+      "headline": {},
+      "note": "Records are de-identified: there is no rider identifier. Instead: tip rate and fare distribution (fare_summary, fare_distribution)."
+    }
+  }
+}
